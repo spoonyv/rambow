@@ -81,9 +81,17 @@ Swift + AppKit menu bar app. No dock icon, no window — lives entirely in the m
 ### Building and running
 
 ```
+# Debug
 swift build
 .build/debug/Rambow
+
+# Release .app bundle
+swift build -c release
+cp .build/release/Rambow Rambow.app/Contents/MacOS/Rambow
+open Rambow.app
 ```
+
+The .app bundle has `LSUIElement = true` in its Info.plist so it runs as a menu-bar-only app (no dock icon). To launch at login: System Settings → General → Login Items → add Rambow.
 
 ### File layout
 
@@ -92,6 +100,11 @@ Package.swift
 Sources/Rambow/
   main.swift            — AppDelegate, NSStatusItem, menu, entry point
   MemoryMonitor.swift   — MemoryStats struct, Mach API fetch, status thresholds
+Rambow.app/
+  Contents/
+    Info.plist          — LSUIElement, bundle ID, version
+    MacOS/Rambow        — release binary
+    Resources/
 ```
 
 ### Stretch goals
