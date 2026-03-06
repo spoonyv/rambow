@@ -64,6 +64,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     // Menu items we update in place
     private var headerItem: NSMenuItem!
     private var statusLabelItem: NSMenuItem!
+    private var formulaItem: NSMenuItem!
+    private var advancedItem: NSMenuItem!
+    private var advancedMenu: NSMenu!
     private var freeItem: NSMenuItem!
     private var reclaimableItem: NSMenuItem!
     private var activeItem: NSMenuItem!
@@ -87,21 +90,31 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
         menu.addItem(.separator())
 
+        formulaItem = NSMenuItem(title: "", action: nil, keyEquivalent: "")
+        formulaItem.isEnabled = false
+        menu.addItem(formulaItem)
+
+        menu.addItem(.separator())
+
+        // Advanced submenu
+        advancedMenu = NSMenu()
         freeItem = infoItem()
         reclaimableItem = infoItem()
         activeItem = infoItem()
         wiredItem = infoItem()
         compressedItem = infoItem()
         for item in [freeItem!, reclaimableItem!, activeItem!, wiredItem!, compressedItem!] {
-            menu.addItem(item)
+            advancedMenu.addItem(item)
         }
-
-        menu.addItem(.separator())
-
+        advancedMenu.addItem(.separator())
         swapItem = infoItem()
         pageoutsItem = infoItem()
-        menu.addItem(swapItem)
-        menu.addItem(pageoutsItem)
+        advancedMenu.addItem(swapItem)
+        advancedMenu.addItem(pageoutsItem)
+
+        advancedItem = NSMenuItem(title: "Advanced", action: nil, keyEquivalent: "")
+        advancedItem.submenu = advancedMenu
+        menu.addItem(advancedItem)
 
         menu.addItem(.separator())
         menu.addItem(NSMenuItem(title: "Quit Rambow", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
@@ -145,7 +158,16 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             ]
         )
 
-        // Breakdown
+        // Formula: show the user how available is calculated
+        let pageKB = vm_page_size / 1024
+        let freePages = stats.free / UInt64(vm_page_size)
+        let inactivePages = stats.inactive / UInt64(vm_page_size)
+        formulaItem.attributedTitle = NSAttributedString(
+            string: "(\(formatNumber(freePages)) free + \(formatNumber(inactivePages)) inactive) x \(pageKB)KB = \(formatBytes(stats.available))",
+            attributes: [.font: monoFont]
+        )
+
+        // Advanced breakdown
         freeItem.attributedTitle = makeRow("Free", formatBytes(stats.free))
         reclaimableItem.attributedTitle = makeRow("Reclaimable", formatBytes(stats.inactive))
         activeItem.attributedTitle = makeRow("Active", formatBytes(stats.active))
