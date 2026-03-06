@@ -35,10 +35,10 @@ struct MemoryStats {
     }
 
     var status: MemoryStatus {
-        if swapUsed > 2_000_000_000 || availablePercent < 10 {
+        if availablePercent < 15 {
             return .red
         }
-        if swapUsed > 100_000_000 || availablePercent < 25 {
+        if availablePercent < 25 {
             return .yellow
         }
         return .green

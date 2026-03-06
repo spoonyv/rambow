@@ -14,9 +14,9 @@ Activity Monitor shows "Memory Used" but never tells you how much is **free** or
 
 Puts a stoplight in your menu bar so you know at a glance how close you are to paging:
 
-- **Green** — Plenty Free (> 25% available, minimal swap)
-- **Yellow** — Cooking with Gas (10-25% available or swap growing)
-- **Red** — Paging Danger (< 10% available or heavy swap)
+- **Green** — Plenty Free (> 25% available)
+- **Yellow** — Cooking with Gas (15-25% available)
+- **Red** — Paging Danger (< 15% available)
 
 Click Advanced for a breakdown: Free, Reclaimable (inactive pages macOS hides), Active, Wired, Compressed, Swap Used, and Pageouts.
 

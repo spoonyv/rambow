@@ -1,2 +1,6 @@
 .build/
 .swiftpm/
+
+# Local notes (not shipped to GitHub)
+SHIPPED.md
+GITHUB.md

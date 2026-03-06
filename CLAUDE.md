@@ -52,11 +52,11 @@ Swift + AppKit menu bar app. No dock icon, no window — lives entirely in the m
 
 ### Primary use case
 
-**Avoiding paging.** The stoplight tells you how close you are to swap:
+**Avoiding the paging cliff.** The stoplight tells you how close you are to running out of available RAM. Swap usage is shown for reference but does not affect the stoplight — macOS accumulates swap proactively even when RAM is plentiful, so swap alone is not a reliable danger signal.
 
-- **Green** — Plenty Free. Available > 25% of physical AND swap < 100 MB
-- **Yellow** — Cooking with Gas. Available 10-25% OR swap 100 MB-2 GB
-- **Red** — Paging Danger. Available < 10% OR swap > 2 GB
+- **Green** — Plenty Free. Available > 25% of physical RAM
+- **Yellow** — Cooking with Gas. Available 15-25%
+- **Red** — Paging Danger. Available < 15%
 
 ### What it shows
 
